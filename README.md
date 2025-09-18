@@ -9,6 +9,8 @@ Minimal WebSocket chat demo.
   ```bash
   pip install -r requirements.txt
   ```
+- websockets library (`pip install -r requirements.txt`)
+
 
 ## Usage
 1. Install dependencies:
@@ -19,8 +21,10 @@ Minimal WebSocket chat demo.
    ```bash
    python chat_server.py
    ```
+
    The static file server listens on [http://localhost:8000](http://localhost:8000),
    the auth and conversation API on [http://localhost:8001](http://localhost:8001),
+   The HTTP server listens on [http://localhost:8000](http://localhost:8000)
    and the WebSocket server on ws://localhost:6789.
 3. Open `http://localhost:8000/index.html` in two browser windows or
    machines and start chatting.
