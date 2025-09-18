@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Minimal Chat</title>
+  <style>
+    body { font-family: sans-serif; }
+    #chat { width: 100%; height: 300px; }
+  </style>
+</head>
+<body>
+  <h1>WebSocket Chat</h1>
+  <textarea id="chat" readonly></textarea><br />
+  <input id="msg" placeholder="Type message and hit Enter" autocomplete="off" />
+  <script>
+    const chat = document.getElementById('chat');
+    const msg = document.getElementById('msg');
+    const ws = new WebSocket('ws://' + location.hostname + ':6789');
+    ws.onmessage = (e) => {
+      chat.value += e.data + '\n';
+      chat.scrollTop = chat.scrollHeight;
+    };
+    msg.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && msg.value) {
+        ws.send(msg.value);
+        msg.value = '';
+      }
+    });
+  </script>
+</body>
+</html>
